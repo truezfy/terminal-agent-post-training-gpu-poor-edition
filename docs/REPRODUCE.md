@@ -73,3 +73,13 @@ The script uploads seven final checkpoint folders, not the teacher/base checkpoi
 Create the GitHub repository after authenticating, then push this directory. The manual `container.yml` workflow builds an image, performs an import check and publishes an immutable commit-tagged image to GitHub Container Registry (GHCR). It does not perform a GPU training test. GHCR uses GitHub credentials; no Docker Hub account is required for this publication route. Public package visibility must be checked after publication.
 
 Code and recorded results: https://github.com/truezfy/terminal-agent-post-training-gpu-poor-edition . Model checkpoints: https://huggingface.co/truezfy/terminal-agent-post-training-gpu-poor-edition . Container build status is available under the GitHub repository's Actions tab; a successful build and import check does not establish GPU training equivalence.
+
+## 来源与限制
+
+`code/termbench_verl/dapo_trainer.py` 改自 Apache-2.0 的 [verl-recipe DAPO](https://github.com/verl-project/verl-recipe/tree/6ecbb61a846f5acb7d21ae37fcfe44b9a0ff9b62/dapo)，保留了版权头、修改说明和 [Apache 许可](../code/APACHE-2.0-verl-recipe.txt)。上游 TermBench 仓库未发现明确许可，本仓库不分发其源代码和任务数据；获取、修改及再分发时需自行核实授权。本仓库未附整体许可证。
+
+实验未确认实际发生 reward hacking。发现过重命名 checker 只检查文件存在状态等潜在漏洞，但这不等于已经观察到模型利用漏洞。成功率来自任务 checker，不能据此判断生产环境的可靠性。
+
+各方法的 loss 定义和采样分布不同，不能通过 loss 曲线的高低比较方法效果。重新生成结果表和曲线：`python -m pip install matplotlib`，然后 `python scripts/build_results.py`。
+
+方法参考：[verl](https://github.com/volcengine/verl)、[DAPO](https://github.com/BytedTsinghua-SIA/DAPO)、[Dr.GRPO](https://github.com/sail-sg/understand-r1-zero)。
