@@ -1,0 +1,43 @@
+{
+  "questions": 48,
+  "samples_per_question": 4,
+  "seeds": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "first_sample_pass": 0.375,
+  "mean_pass_at_1": 0.2604166666666667,
+  "pass_at_4": 0.5625,
+  "histogram": {
+    "0": 21,
+    "1": 12,
+    "2": 9,
+    "3": 4,
+    "4": 2
+  },
+  "all_four_failed": [
+    "htest_0000_tar_create+reverse_lines",
+    "htest_0001_symlink+dir_sizes",
+    "htest_0007_rename_ext+grep_count",
+    "htest_0008_gzip_file+word_freq",
+    "htest_0011_chmod_exec+cut_field",
+    "htest_0013_reverse_lines+char_count",
+    "htest_0014_dir_sizes+reverse_lines",
+    "htest_0015_line_number_match+reverse_lines",
+    "htest_0016_empty_files+gzip_file",
+    "htest_0017_cut_field+replace_text",
+    "htest_0020_count_words+cut_field",
+    "htest_0025_count_lines+rename_ext",
+    "htest_0026_cut_field+symlink",
+    "htest_0027_tail_lines+dir_sizes",
+    "htest_0028_find_largest+reverse_lines",
+    "htest_0029_delete_pattern+char_count",
+    "htest_0031_gzip_file+find_largest",
+    "htest_0032_tar_create+count_words",
+    "htest_0035_gzip_file+dir_sizes",
+    "htest_0036_find_by_content+replace_text",
+    "htest_0044_find_largest+chmod_exec"
+  ]
+}

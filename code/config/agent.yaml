@@ -1,0 +1,2 @@
+- name: termbench_agent
+  _target_: termbench_verl.agent.TermBenchAgentLoop

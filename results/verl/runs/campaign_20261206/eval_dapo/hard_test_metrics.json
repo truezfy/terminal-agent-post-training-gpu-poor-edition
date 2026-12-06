@@ -1,0 +1,24 @@
+{
+  "questions": 48,
+  "samples_per_question": 4,
+  "seeds": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "first_sample_pass": 0.875,
+  "mean_pass_at_1": 0.8697916666666666,
+  "pass_at_4": 0.9583333333333334,
+  "histogram": {
+    "0": 2,
+    "1": 0,
+    "2": 5,
+    "3": 7,
+    "4": 34
+  },
+  "all_four_failed": [
+    "htest_0014_dir_sizes+reverse_lines",
+    "htest_0031_gzip_file+find_largest"
+  ]
+}

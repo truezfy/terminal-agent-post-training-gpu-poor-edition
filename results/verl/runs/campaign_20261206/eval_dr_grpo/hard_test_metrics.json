@@ -1,0 +1,23 @@
+{
+  "questions": 48,
+  "samples_per_question": 4,
+  "seeds": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "first_sample_pass": 0.8125,
+  "mean_pass_at_1": 0.7760416666666666,
+  "pass_at_4": 0.9791666666666666,
+  "histogram": {
+    "0": 1,
+    "1": 2,
+    "2": 9,
+    "3": 15,
+    "4": 21
+  },
+  "all_four_failed": [
+    "htest_0025_count_lines+rename_ext"
+  ]
+}

@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.env
+.env.*
+*.key
+*.pem
+checkpoints/
+models/
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.parquet
+*.jsonl
+wandb/
