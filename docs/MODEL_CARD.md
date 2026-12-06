@@ -14,7 +14,7 @@ tags:
 
 “Poor Version” is for students and developers with limited GPU resources who want to build a hands-on LLM/agent post-training project. It uses a 0.8B student and a 9B teacher to explore trajectory cleaning, SFT, reinforcement learning, online distillation and consistent evaluation. The recorded verl experiments used two RTX A6000 GPUs with 48 GB each; single-GPU or lower-memory reproduction has not been validated for this release.
 
-Code, experiment configurations, loss curves and evaluation tables: [truezfy/termbench-verl-a6000 on GitHub](https://github.com/truezfy/termbench-verl-a6000).
+Code, experiment configurations, loss curves and evaluation tables: [truezfy/terminal-agent-post-training-poor-version on GitHub](https://github.com/truezfy/terminal-agent-post-training-poor-version).
 
 Seven merged Qwen3.5-0.8B checkpoints from a two-A6000 terminal-agent post-training experiment. Subdirectories: `sft_verl_2gpu_v1`, `grpo_2gpu_v1`, `dr_grpo_2gpu_v1`, `dapo_2gpu_v1`, `opd_2gpu_v1`, `self_distill_2gpu_v1`, `opd_then_dapo_2gpu_v1`. Training used LoRA; these are merged full-model exports. The frozen 9B teacher is not included.
 
@@ -24,7 +24,7 @@ Load with a Transformers release supporting Qwen3.5 and the appropriate subfolde
 
 ```python
 from transformers import AutoModelForImageTextToText, AutoTokenizer
-repo = 'truezfy/termbench-verl-a6000'
+repo = 'truezfy/terminal-agent-post-training-poor-version'
 subfolder = 'opd_then_dapo_2gpu_v1'
 tokenizer = AutoTokenizer.from_pretrained(repo, subfolder=subfolder)
 model = AutoModelForImageTextToText.from_pretrained(repo, subfolder=subfolder, dtype='auto')
