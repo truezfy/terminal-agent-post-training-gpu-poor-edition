@@ -1,8 +1,8 @@
-# Terminal Agent Post-Training（Poor Version）
+# Terminal Agent Post-Training — GPU-Poor Edition
 
 面向 GPU 资源有限、希望亲手构建 LLM / Agent 项目的同学，基于 TermBench 终端文件操作任务，走通教师轨迹生成与清洗、SFT 冷启动、强化学习、在线蒸馏及统一评测流程。
 
-**为什么叫 Poor Version？** 算力预算有限，也可以用小模型完成一套可检查、可比较的 Agent 后训练实验。本项目使用 0.8B 学生和 9B 教师，已记录的 verl 实验运行在双 RTX A6000（每卡 48GB）上；这就是本版本实际验证过的硬件条件，更低显存或单卡配置仍需另行适配验证。项目定位为个人学习与研究实践。
+**为什么叫 GPU-Poor Edition？** 算力预算有限，也可以用小模型完成一套可检查、可比较的 Agent 后训练实验。本项目使用 0.8B 学生和 9B 教师，已记录的 verl 实验运行在双 RTX A6000（每卡 48GB）上；这就是本版本实际验证过的硬件条件，更低显存或单卡配置仍需另行适配验证。项目定位为个人学习与研究实践。
 
 **Task:** 多轮调用 Bash 完成文件查找、文本处理和复合操作，使用任务 checker 检查最终文件状态。  
 **Stack:** Qwen3.5-0.8B / 9B · PyTorch · verl · FSDP2 · vLLM · LoRA · bubblewrap · Linux。  
@@ -10,12 +10,12 @@
 
 ## 模型权重
 
-权重托管于 Hugging Face：**[truezfy/terminal-agent-post-training-poor-version](https://huggingface.co/truezfy/terminal-agent-post-training-poor-version)**。GitHub 保存实验代码、配置、指标与图表，不保存模型文件。仓库按方法提供 7 个子目录：`sft_verl_2gpu_v1`、`grpo_2gpu_v1`、`dr_grpo_2gpu_v1`、`dapo_2gpu_v1`、`opd_2gpu_v1`、`self_distill_2gpu_v1`、`opd_then_dapo_2gpu_v1`。这些是 LoRA 合并后的完整学生权重，不包含 9B 教师。7 组权重已全部上传，并与源文件逐一核对大小和 SHA-256；文件校验值见 [model_manifest.json](results/model_manifest.json)。
+权重托管于 Hugging Face：**[truezfy/terminal-agent-post-training-gpu-poor-edition](https://huggingface.co/truezfy/terminal-agent-post-training-gpu-poor-edition)**。GitHub 保存实验代码、配置、指标与图表，不保存模型文件。仓库按方法提供 7 个子目录：`sft_verl_2gpu_v1`、`grpo_2gpu_v1`、`dr_grpo_2gpu_v1`、`dapo_2gpu_v1`、`opd_2gpu_v1`、`self_distill_2gpu_v1`、`opd_then_dapo_2gpu_v1`。这些是 LoRA 合并后的完整学生权重，不包含 9B 教师。7 组权重已全部上传，并与源文件逐一核对大小和 SHA-256；文件校验值见 [model_manifest.json](results/model_manifest.json)。
 
 ```python
 from transformers import AutoModelForImageTextToText, AutoTokenizer
 
-repo = "truezfy/terminal-agent-post-training-poor-version"
+repo = "truezfy/terminal-agent-post-training-gpu-poor-edition"
 method = "opd_then_dapo_2gpu_v1"
 tokenizer = AutoTokenizer.from_pretrained(repo, subfolder=method)
 model = AutoModelForImageTextToText.from_pretrained(
@@ -68,7 +68,7 @@ python scripts/build_results.py
 
 服务器绝对路径已改为环境变量，入口通过 shell 语法检查和原训练环境中的 Hydra 配置加载检查。配置、训练、权重导出和发布步骤见 [REPRODUCE.md](docs/REPRODUCE.md)。`code/` 依赖独立获取的 TermBench 环境和任务、模型权重、教师轨迹及 assistant-mask 聊天模板；这些外部输入尚未随包分发，因此还不是完整的一键复现发布。
 
-Docker 镜像已通过 [GitHub Actions 构建和依赖导入检查](https://github.com/truezfy/terminal-agent-post-training-poor-version/actions/runs/47676845390) 并发布到 GHCR，已验证可匿名访问。使用固定 digest 拉取：
+Docker 镜像已通过 [GitHub Actions 构建和依赖导入检查](https://github.com/truezfy/terminal-agent-post-training-gpu-poor-edition/actions/runs/47676845390) 并发布到 GHCR，已验证可匿名访问。使用固定 digest 拉取：
 
 ```bash
 docker pull ghcr.io/truezfy/termbench-verl-a6000@sha256:12aca5222e53ca11921e75112664c02a96a8c92c5c8f9203c20e3ca6774d7f1b
