@@ -1,6 +1,8 @@
 # Terminal Agent Post-Training（Poor Version）
 
-基于 TermBench 的终端文件操作 Agent：从教师轨迹清洗、SFT 到强化学习和在线蒸馏的低资源实验。项目为个人学习与研究实践，不是企业实习或生产部署。
+面向 GPU 资源有限、希望亲手构建 LLM / Agent 项目的同学，基于 TermBench 终端文件操作任务，走通教师轨迹生成与清洗、SFT 冷启动、强化学习、在线蒸馏及统一评测流程。
+
+**为什么叫 Poor Version？** 算力预算有限，也可以用小模型完成一套可检查、可比较的 Agent 后训练实验。本项目使用 0.8B 学生和 9B 教师，已记录的 verl 实验运行在双 RTX A6000（每卡 48GB）上；这就是本版本实际验证过的硬件条件，更低显存或单卡配置仍需另行适配验证。项目定位为个人学习与研究实践。
 
 **Task:** 多轮调用 Bash 完成文件查找、文本处理和复合操作，使用任务 checker 检查最终文件状态。  
 **Stack:** Qwen3.5-0.8B / 9B · PyTorch · verl · FSDP2 · vLLM · LoRA · bubblewrap · Linux。  
