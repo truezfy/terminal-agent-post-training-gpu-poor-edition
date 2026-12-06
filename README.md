@@ -1,4 +1,4 @@
-# Terminal Agent Post-Training Lab
+# Terminal Agent Post-Training（Poor Version）
 
 基于 TermBench 的终端文件操作 Agent：从教师轨迹清洗、SFT 到强化学习和在线蒸馏的低资源实验。项目为个人学习与研究实践，不是企业实习或生产部署。
 

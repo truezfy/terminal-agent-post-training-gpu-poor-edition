@@ -10,7 +10,7 @@ tags:
 - verl
 ---
 
-# TermBench verl checkpoints
+# Terminal Agent Post-Training（Poor Version）
 
 Code, experiment configurations, loss curves and evaluation tables: [truezfy/termbench-verl-a6000 on GitHub](https://github.com/truezfy/termbench-verl-a6000).
 
