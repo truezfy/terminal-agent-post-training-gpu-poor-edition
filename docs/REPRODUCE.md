@@ -41,7 +41,19 @@ The example RL commands are independent branches, not a request to execute them 
 docker build -t termbench-verl-a6000:dev .
 ```
 
-The base image is `vllm/vllm-openai:v0.25.1`. Override `--build-arg VLLM_IMAGE=...` for a trusted mirror. This Dockerfile is a build candidate, not a validated GPU environment; the local build was blocked by Docker Hub connectivity. The original environment additionally used a locally built causal-conv1d 1.7.0; the Docker candidate does not yet include that compiled kernel, so equal throughput is not claimed.
+The base image is `vllm/vllm-openai:v0.25.1`. Override `--build-arg VLLM_IMAGE=...` for a trusted mirror. [Build 47676845390](https://github.com/truezfy/termbench-verl-a6000/actions/runs/47676845390) passed source checks and container imports of verl, Transformers, PyTorch and vLLM, then published the image. Anonymous registry access was verified. This is not a GPU training validation. The original environment additionally used a locally built causal-conv1d 1.7.0; the image does not yet include that compiled kernel, so equal throughput is not claimed.
+
+```bash
+IMAGE=ghcr.io/truezfy/termbench-verl-a6000@sha256:12aca5222e53ca11921e75112664c02a96a8c92c5c8f9203c20e3ca6774d7f1b
+docker pull "$IMAGE"
+docker run --rm --entrypoint python "$IMAGE" -c 'import verl, transformers, torch, vllm; print(torch.__version__, transformers.__version__)'
+```
+
+The matching immutable source tag is `bf236e3c3179470592d90b2fbab03d6d50472f4d`. Model weights are downloaded separately, for example:
+
+```bash
+hf download truezfy/termbench-verl-a6000 --include 'opd_then_dapo_2gpu_v1/*' --local-dir models
+```
 
 On Linux with NVIDIA Container Toolkit, mount model and benchmark inputs at chosen paths and pass the environment variables above. Store outputs on an explicit writable volume. The default container runtime may block nested bubblewrap namespaces; test that configuration before training. Do not remove sandboxing or enable unrestricted privileges merely to make the smoke test pass. The host with two A6000s used for recorded training did not run Docker.
 

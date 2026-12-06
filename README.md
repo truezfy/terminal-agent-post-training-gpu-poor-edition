@@ -66,7 +66,13 @@ python scripts/build_results.py
 
 服务器绝对路径已改为环境变量，入口通过 shell 语法检查和原训练环境中的 Hydra 配置加载检查。配置、训练、权重导出和发布步骤见 [REPRODUCE.md](docs/REPRODUCE.md)。`code/` 依赖独立获取的 TermBench 环境和任务、模型权重、教师轨迹及 assistant-mask 聊天模板；这些外部输入尚未随包分发，因此还不是完整的一键复现发布。
 
-已提供 Dockerfile、GitHub Actions 镜像构建发布流程及 Hugging Face 权重上传脚本。Docker 本地构建目前被 Docker Hub 网络连接阻断，尚未通过 GPU 训练验证；镜像的构建和发布状态请查看本仓库 Actions。
+Docker 镜像已通过 [GitHub Actions 构建和依赖导入检查](https://github.com/truezfy/termbench-verl-a6000/actions/runs/47676845390) 并发布到 GHCR，已验证可匿名访问。使用固定 digest 拉取：
+
+```bash
+docker pull ghcr.io/truezfy/termbench-verl-a6000@sha256:12aca5222e53ca11921e75112664c02a96a8c92c5c8f9203c20e3ca6774d7f1b
+```
+
+镜像没有内置模型或上游任务数据，需要按 [复现说明](docs/REPRODUCE.md) 挂载。镜像尚未完成双 GPU 训练验证；实际记录的双 A6000 实验使用原生 Python 环境。
 
 `code/termbench_verl/dapo_trainer.py` 包含基于 Apache-2.0 的 [verl-recipe DAPO](https://github.com/verl-project/verl-recipe/tree/6ecbb61a846f5acb7d21ae37fcfe44b9a0ff9b62/dapo) 修改，保留文件版权头与 [Apache 许可](code/APACHE-2.0-verl-recipe.txt)。上游 TermBench 的公开仓库未发现明确许可；本包不附带其源代码或任务数据，且本地适配代码引用其接口。公开发布适配代码前，请核实其授权和派生代码的发布权限；仓库当前未附整体许可证。
 
