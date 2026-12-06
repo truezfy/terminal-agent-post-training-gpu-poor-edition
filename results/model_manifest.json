@@ -1,0 +1,30 @@
+{
+  "sft_verl_2gpu_v1/model.safetensors": {
+    "bytes": 1706030528,
+    "sha256": "ca739fe2a3a73c5611f94fe4d61a6279769851ed9635d702a5b79bbd450937a4"
+  },
+  "grpo_2gpu_v1/model.safetensors": {
+    "bytes": 1706030528,
+    "sha256": "6d3a373fa93f7a33aad2c355c4de1549f786a3f6d104fc2602e31aa1ddc42ade"
+  },
+  "dr_grpo_2gpu_v1/model.safetensors": {
+    "bytes": 1706030528,
+    "sha256": "61f5a8d64b13f8426d751bbd99bdc089dadd8739d4b99a5a46d7ea3588ef0aef"
+  },
+  "dapo_2gpu_v1/model.safetensors": {
+    "bytes": 1706030528,
+    "sha256": "860b72f1ac501bf164d5ae5967200aa6bccf1a300681454d3fb92183002de5d7"
+  },
+  "opd_2gpu_v1/model.safetensors": {
+    "bytes": 1706030528,
+    "sha256": "51f203495d18a3b533e03aa982a6ac40be3ad6ec87c7ea06b175c4a405d96b89"
+  },
+  "self_distill_2gpu_v1/model.safetensors": {
+    "bytes": 1706030528,
+    "sha256": "e325740a8dbd1fc86b1265f93c97671528efc4d995745f7caa9135794800cc4a"
+  },
+  "opd_then_dapo_2gpu_v1/model.safetensors": {
+    "bytes": 1706030528,
+    "sha256": "bee1d56e32a23dafc7cbb431feeb0ce98b62e810a59cd7a99fe9b2bb3198e488"
+  }
+}

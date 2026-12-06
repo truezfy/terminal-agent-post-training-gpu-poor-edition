@@ -8,7 +8,7 @@
 
 ## 模型权重
 
-权重托管于 Hugging Face：**[truezfy/termbench-verl-a6000](https://huggingface.co/truezfy/termbench-verl-a6000)**。GitHub 保存实验代码、配置、指标与图表，不保存模型文件。仓库按方法提供 7 个子目录：`sft_verl_2gpu_v1`、`grpo_2gpu_v1`、`dr_grpo_2gpu_v1`、`dapo_2gpu_v1`、`opd_2gpu_v1`、`self_distill_2gpu_v1`、`opd_then_dapo_2gpu_v1`。这些是 LoRA 合并后的完整学生权重，不包含 9B 教师。目前仍在上传，请以 Hugging Face 文件列表为准。
+权重托管于 Hugging Face：**[truezfy/termbench-verl-a6000](https://huggingface.co/truezfy/termbench-verl-a6000)**。GitHub 保存实验代码、配置、指标与图表，不保存模型文件。仓库按方法提供 7 个子目录：`sft_verl_2gpu_v1`、`grpo_2gpu_v1`、`dr_grpo_2gpu_v1`、`dapo_2gpu_v1`、`opd_2gpu_v1`、`self_distill_2gpu_v1`、`opd_then_dapo_2gpu_v1`。这些是 LoRA 合并后的完整学生权重，不包含 9B 教师。7 组权重已全部上传，并与源文件逐一核对大小和 SHA-256；文件校验值见 [model_manifest.json](results/model_manifest.json)。
 
 ```python
 from transformers import AutoModelForImageTextToText, AutoTokenizer
