@@ -60,4 +60,4 @@ The script uploads seven final checkpoint folders, not the teacher/base checkpoi
 
 Create the GitHub repository after authenticating, then push this directory. The manual `container.yml` workflow builds an image, performs an import check and publishes an immutable commit-tagged image to GitHub Container Registry (GHCR). It does not perform a GPU training test. GHCR uses GitHub credentials; no Docker Hub account is required for this publication route. Public package visibility must be checked after publication.
 
-Publication status: no remote repository, model upload or image publication has been confirmed yet. Account namespaces and login credentials are still required.
+Code and recorded results: https://github.com/truezfy/termbench-verl-a6000 . Model checkpoints: https://huggingface.co/truezfy/termbench-verl-a6000 . Container build status is available under the GitHub repository's Actions tab; a successful build and import check does not establish GPU training equivalence.

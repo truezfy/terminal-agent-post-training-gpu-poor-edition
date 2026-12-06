@@ -12,6 +12,8 @@ tags:
 
 # TermBench verl checkpoints
 
+Code, experiment configurations, loss curves and evaluation tables: [truezfy/termbench-verl-a6000 on GitHub](https://github.com/truezfy/termbench-verl-a6000).
+
 Seven merged Qwen3.5-0.8B checkpoints from a two-A6000 terminal-agent post-training experiment. Subdirectories: `sft_verl_2gpu_v1`, `grpo_2gpu_v1`, `dr_grpo_2gpu_v1`, `dapo_2gpu_v1`, `opd_2gpu_v1`, `self_distill_2gpu_v1`, `opd_then_dapo_2gpu_v1`. Training used LoRA; these are merged full-model exports. The frozen 9B teacher is not included.
 
 In the 48-task composite development split, with four sampled attempts per task, SFT had 139/192 successes (72.40%), and OPD followed by DAPO had 183/192 (95.31%). Observed pass@4 was respectively 46/48 and 48/48. This is not a held-out independent test: development categories informed data sampling, 37 training/development instructions overlap in text, runs use different compute budgets, and each method has only one training run. The development set is small and generated from templates. Results are not evidence of general terminal-agent safety or real-world reliability.
